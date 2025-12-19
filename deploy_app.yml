@@ -1,0 +1,37 @@
+---
+- name: NTI Gateway Demo - Deploy Web Environment
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ensure NTI Marketing Namespace exists
+      kubernetes.core.k8s:
+        name: nti-marketing-demo
+        api_version: v1
+        kind: Namespace
+        state: present
+        # Crucial for AWX Integration:
+        kubeconfig: ""
+        verify_ssl: false
+
+    - name: Deploy NTI Demo Web Server
+      kubernetes.core.k8s:
+        state: present
+        kubeconfig: ""
+        verify_ssl: false
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: nti-web-server
+            namespace: nti-marketing-demo
+            labels:
+              app: gateway-demo
+              managed-by: nti-iag
+          spec:
+            containers:
+            - name: web-container
+              image: nginx:latest
+              ports:
+                - containerPort: 80
