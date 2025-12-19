@@ -11,14 +11,16 @@
         api_version: v1
         kind: Namespace
         state: present
-        # Crucial for AWX Integration:
-        kubeconfig: ""
+        # CONNECTION INFO
+        host: "https://127.0.0.1:6443"
+        api_key: "eyJhbGciOiJSUzI1NiIsImtpZCI6IlViaUw3SjBBWFV2TXUwRXZNeV9WbU13SGh2c0NPOWdxR3d3MVRzbVA4TG8ifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjLmNsdXN0ZXIubG9jYWwiLCJrM3MiXSwiZXhwIjoxNzY2MTkzOTM0LCJpYXQiOjE3NjYxMDc1MzQsImlzcyI6Imh0dHBzOi8va3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2FsIiwianRpIjoiZTM3MjQyZGMtZDQxMi00M2Y5LTlkMzctZDNkZGIxYTg5OTRjIiwia3ViZXJuZXRlcy5pbyI6eyJuYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsInNlcnZpY2VhY2NvdW50Ijp7Im5hbWUiOiJudGktYWRtaW4tdXNlciIsInVpZCI6IjIwYzA0ZmFiLTkyMzUtNDhmNi1iYmI1LWQ5NTViZjllZmYxNSJ9fSwibmJmIjoxNzY2MTA3NTM0LCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06bnRpLWFkbWluLXVzZXIifQ.nV1Ohj0CStFBTQETYGREoT-awS0KEvM2dliXhmGfa6N2LjeTljYrRTKS5Yrijv8Idhho-amUZ9Um15s3eYhyxEg-GnZD95X17ZdDLWte9qGiuGnYj3yBx8y4QlvyyO_yoR4q19___lea0-YDCDQpeZVPGGhJe_p5sPLFufYsCxKS5IG9nJ4fdEmQFaFnAqPvW67BRQhsrhxWUAYgORTcSWdH7bGl-8RY-OW_sgEqb8Gcq-42q-6eJweG1sWe6JAVCqoWlItJbSvi0gheptFzolXq4_Ysu_weqOhPEZyyass5GFn01xkCbyH3WLIsO8WnMinDeCItVEZTRBzKe39tNg"
         verify_ssl: false
 
     - name: Deploy NTI Demo Web Server
       kubernetes.core.k8s:
         state: present
-        kubeconfig: ""
+        host: "https://127.0.0.1:6443"
+        api_key: "eyJhbGciOiJSUzI1NiIsImtpZCI6IlViaUw3SjBBWFV2TXUwRXZNeV9WbU13SGh2c0NPOWdxR3d3MVRzbVA4TG8ifQ.eyJhdWQiOlsiaHR0cHM6Ly9rdWJlcm5ldGVzLmRlZmF1bHQuc3ZjLmNsdXN0ZXIubG9jYWwiLCJrM3MiXSwiZXhwIjoxNzY2MTkzOTM0LCJpYXQiOjE3NjYxMDc1MzQsImlzcyI6Imh0dHBzOi8va3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2FsIiwianRpIjoiZTM3MjQyZGMtZDQxMi00M2Y5LTlkMzctZDNkZGIxYTg5OTRjIiwia3ViZXJuZXRlcy5pbyI6eyJuYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsInNlcnZpY2VhY2NvdW50Ijp7Im5hbWUiOiJudGktYWRtaW4tdXNlciIsInVpZCI6IjIwYzA0ZmFiLTkyMzUtNDhmNi1iYmI1LWQ5NTViZjllZmYxNSJ9fSwibmJmIjoxNzY2MTA3NTM0LCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06bnRpLWFkbWluLXVzZXIifQ.nV1Ohj0CStFBTQETYGREoT-awS0KEvM2dliXhmGfa6N2LjeTljYrRTKS5Yrijv8Idhho-amUZ9Um15s3eYhyxEg-GnZD95X17ZdDLWte9qGiuGnYj3yBx8y4QlvyyO_yoR4q19___lea0-YDCDQpeZVPGGhJe_p5sPLFufYsCxKS5IG9nJ4fdEmQFaFnAqPvW67BRQhsrhxWUAYgORTcSWdH7bGl-8RY-OW_sgEqb8Gcq-42q-6eJweG1sWe6JAVCqoWlItJbSvi0gheptFzolXq4_Ysu_weqOhPEZyyass5GFn01xkCbyH3WLIsO8WnMinDeCItVEZTRBzKe39tNg"
         verify_ssl: false
         definition:
           apiVersion: v1
@@ -26,12 +28,7 @@
           metadata:
             name: nti-web-server
             namespace: nti-marketing-demo
-            labels:
-              app: gateway-demo
-              managed-by: nti-iag
           spec:
             containers:
             - name: web-container
               image: nginx:latest
-              ports:
-                - containerPort: 80
